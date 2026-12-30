@@ -7,8 +7,6 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
-
 // --- Types (Restaurés selon PDF)
 type Role = "system" | "user" | "assistant";
 
@@ -200,10 +198,14 @@ export async function POST(req: Request) {
       messages.push({ role: "user", content: single });
     }
 
+    const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+    const model = process.env.OPENAI_MODEL || "gpt-6-luna";
+    const isLuna = model === "gpt-6-luna" || model.startsWith("gpt-6-luna-");
     const completion = await openai.chat.completions.create({
-      model: process.env.OPENAI_MODEL || "gpt-4o-mini",
+      model,
       messages,
       temperature: 0.5,
+      ...(isLuna ? { reasoning_effort: "none" as const } : {}),
     });
 
     const text = completion.choices[0].message.content || "";
