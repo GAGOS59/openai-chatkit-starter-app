@@ -668,10 +668,11 @@ async function onSubmit(e: FormEvent) {
             </p>
           </div>
           <Image
-            src="https://ecole-eft-france.fr/assets/front/logo-a8701fa15e57e02bbd8f53cf7a5de54b.png"
+            src="/logo-ecole-eft-france.png"
             alt="Logo École EFT France"
-            width={160}
-            height={40}
+            width={620}
+            height={263}
+            sizes="94px"
             className="h-10 w-auto"
             priority
           />
